@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "author": "Kodavalla Devi Dileep Kumar",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-dht22", "id": "dht", "top": -110, "left": 210, "attrs": { "temperature": "30.7", "humidity": "43.5" } },
+    { "type": "wokwi-led", "id": "led1", "top": 20, "left": 240, "attrs": { "color": "red" } },
+    { "type": "wokwi-resistor", "id": "r1", "top": 95, "left": 150, "attrs": { "value": "220" } }
+  ],
+  "connections": [
+    [ "dht:VCC", "esp:3V3", "red", [] ],
+    [ "dht:GND", "esp:GND.1", "black", [] ],
+    [ "dht:SDA", "esp:4", "green", [] ],
+    [ "esp:2", "r1:1", "orange", [] ],
+    [ "r1:2", "led1:A", "orange", [] ],
+    [ "led1:C", "esp:GND.1", "black", [] ]
+  ]
+}
